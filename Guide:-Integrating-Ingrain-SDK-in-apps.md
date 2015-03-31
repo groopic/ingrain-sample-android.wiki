@@ -98,6 +98,17 @@ dependencies {
 
 ```
         mediaController = new IngrainPlayerController(this);
+
+```
+9. If you want to provide your own custom layout for IngrainPlayerController, you must call this method after creating the IngrainPlayerControllerObject.
+
+```
+        mediaController.setCustomControllerLayout(R.layout.mycustomui);
+        
+```
+10. Implement the MediaPlayerControl interface and pass its instance to IngrainPlayerController as shown below.
+
+```
         mMediaPlayerControl = new IngrainPlayerController.MediaPlayerControl() {
 
             @Override
@@ -191,7 +202,7 @@ dependencies {
         });
 ```
 
-9. Call **isAdClicked()** inside the method where your app delivers the _touchEvents_.
+11. Call **isAdClicked()** inside the method where your app delivers the _touchEvents_.
 ```
    @Override
     public boolean onTouchEvent(MotionEvent event) {
